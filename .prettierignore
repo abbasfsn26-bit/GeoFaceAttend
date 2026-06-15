@@ -1,0 +1,7 @@
+node_modules
+.expo
+dist
+build
+.git
+.cache
+eas.json

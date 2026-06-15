@@ -4,22 +4,48 @@
     "slug": "GeoFaceAttend",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
+    "scheme": "geofaceattend",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.abbasfsn.GeoFaceAttend",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#E6F4FE"
       },
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "extra": {
+      "eas": {
+        "projectId": "6e2add44-02af-413b-9414-4925ef3c8a5a"
+      }
+    },
+    "owner": "abbasfsn",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "GeoFaceAttend needs camera access to verify your identity when punching in and out."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "GeoFaceAttend needs location access to verify you are within your assigned work site."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "GeoFaceAttend needs photo access to upload your profile photo."
+        }
+      ]
+    ]
   }
 }
